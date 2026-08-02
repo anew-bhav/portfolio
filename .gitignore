@@ -1,0 +1,9 @@
+# Resume source stays local; only the exported PDF is published
+*.docx
+
+# Word lock/owner files
+~$*
+.~lock.*
+
+# macOS
+.DS_Store

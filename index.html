@@ -3,7 +3,33 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Anubhav Jain — Full Stack Engineer</title>
+
+<!--
+  ============================================================
+  BEFORE DEPLOYING: fill in the items marked TODO below:
+  1. Add resume.pdf at repo root; the footer link expects it.
+     Cloudflare Pages serves it at /resume.pdf on next push.
+  2. og:image, optional, needs a hosted 1200x630 image.
+  ============================================================
+-->
+
+<title>Anubhav Jain · Full Stack Engineer</title>
+<meta name="description" content="Full stack software engineer, 8 years. Ruby on Rails, React, TypeScript, Postgres, Redis, AWS. Production reliability at multi-tenant SaaS scale; early-engineer work at startups; healthcare and fintech client platforms.">
+<link rel="canonical" href="https://anewbhav.dev/">
+
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Anubhav Jain · Full Stack Engineer">
+<meta property="og:description" content="Full stack software engineer, 8 years. Rails, React, TypeScript, Postgres, Redis, AWS. Frontend, backend, infrastructure: whatever the problem actually needs.">
+<meta property="og:url" content="https://anewbhav.dev/">
+<!-- TODO (optional): <meta property="og:image" content="https://anewbhav.dev/og.png"> -->
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Anubhav Jain · Full Stack Engineer">
+<meta name="twitter:description" content="Full stack software engineer, 8 years. Rails, React, TypeScript, Postgres, Redis, AWS.">
+
+<meta name="theme-color" content="#FAFAF7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232C4A43'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-weight='500' fill='%23FAFAF7' text-anchor='middle'%3EAJ%3C/text%3E%3C/svg%3E">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -38,6 +64,19 @@
     margin: 0 auto;
     padding: 0 24px;
   }
+
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--accent);
+    color: var(--bg);
+    padding: 10px 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    z-index: 10;
+  }
+  .skip-link:focus { left: 8px; top: 8px; }
 
   header.hero {
     padding: 88px 0 56px;
@@ -76,10 +115,18 @@
 
   .hero-lede strong { font-weight: 500; }
 
+  .hero-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin: 22px 0 0;
+  }
+
   nav.jump {
     display: flex;
+    flex-wrap: wrap;
     gap: 20px;
-    margin-top: 32px;
+    margin-top: 28px;
     font-family: 'JetBrains Mono', monospace;
     font-size: 13px;
   }
@@ -112,6 +159,28 @@
 
   .prose p:last-child { margin-bottom: 0; }
 
+  /* Stack */
+  .stack {
+    margin: 0 0 40px;
+    padding: 0 0 32px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stack-row {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 20px;
+    align-items: baseline;
+    margin-bottom: 12px;
+  }
+  .stack-row:last-child { margin-bottom: 0; }
+
+  .stack-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+
   /* Experience */
   .role-entry {
     display: grid;
@@ -140,6 +209,21 @@
     font-size: 15.5px;
     margin: 0;
   }
+
+  .role-stack {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin: 8px 0 0;
+  }
+
+  .role-entry.minor { padding: 14px 0; }
+  .role-entry.minor .role-title {
+    font-weight: 500;
+    font-size: 15px;
+    color: var(--text-secondary);
+  }
+  .role-entry.minor .role-desc { font-size: 14.5px; color: var(--text-muted); }
 
   /* Projects */
   .project {
@@ -185,11 +269,49 @@
     color: #8A6A2E;
   }
 
+  .status.past {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+
   .project-desc {
     color: var(--text-secondary);
     font-size: 15.5px;
     margin: 0 0 16px;
   }
+
+  /* deeper "how it worked" note inside a card */
+  .project-detail {
+    color: var(--text-secondary);
+    font-size: 15px;
+    margin: 0 0 16px;
+    padding-left: 16px;
+    border-left: 2px solid var(--border);
+  }
+
+  .section-note {
+    color: var(--text-muted);
+    font-size: 15px;
+    font-style: italic;
+    margin: -12px 0 24px;
+  }
+
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin: 0 0 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+  }
+
+  .project-links a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent-bg);
+  }
+  .project-links a:hover, .project-links a:focus-visible { border-bottom-color: var(--accent); }
 
   .tags {
     display: flex;
@@ -206,6 +328,8 @@
     padding: 3px 9px;
     border-radius: 4px;
   }
+
+  .stack .tag { background: var(--surface); }
 
   /* Footer */
   footer {
@@ -242,11 +366,14 @@
     h1 { font-size: 32px; }
     section { padding: 48px 0; }
     .role-entry { grid-template-columns: 1fr; gap: 4px; }
+    .stack-row { grid-template-columns: 1fr; gap: 6px; }
     .project-head { flex-direction: column; }
   }
 </style>
 </head>
 <body>
+
+<a class="skip-link" href="#experience">Skip to experience</a>
 
 <div class="wrap">
 
@@ -254,56 +381,97 @@
     <p class="eyebrow">anubhav jain / portfolio</p>
     <h1>I like owning problems end to end.</h1>
     <p class="role">Full stack software engineer, 8 years</p>
-    <p class="hero-lede">Frontend, backend, infrastructure — <strong>whatever the problem actually needs.</strong> I've done that at enterprise scale, at startup speed, and across client work in healthcare and fintech. Lately I've been applying the same approach to AI.</p>
-    <nav class="jump">
-      <a href="#philosophy">philosophy</a>
+    <p class="hero-lede">Frontend, backend, infrastructure: <strong>whatever the problem actually needs.</strong> I've done that at enterprise scale, at startup speed, and across client work in healthcare and fintech. Lately I've been applying the same approach to AI.</p>
+    <p class="hero-meta">Ruby on Rails · React · TypeScript · Postgres · Redis · AWS</p>
+    <nav class="jump" aria-label="Sections">
       <a href="#experience">experience</a>
-      <a href="#projects">projects</a>
+      <a href="#systems">systems</a>
+      <a href="#side-projects">side projects</a>
+      <a href="#philosophy">philosophy</a>
       <a href="#contact">contact</a>
     </nav>
   </header>
-
-  <section id="philosophy">
-    <p class="eyebrow">why I build this way</p>
-    <h2>Philosophy</h2>
-    <div class="prose">
-      <p>I don't like stopping at the abstraction. If I'm using something — a framework, a system, a model — I want to understand it well enough that I could have built it myself. That's not a purity test, it's practical: you can't debug, extend, or trust something you don't actually understand.</p>
-      <p>That instinct is the thread through everything I've worked on. At an enterprise scale, it means understanding a system deeply enough to know exactly where a change is safe and where it isn't. At a startup, it means being comfortable owning a problem with no playbook, because someone has to figure out what "done" even looks like. Across client work, it means going deep enough into someone else's domain — healthcare compliance, fintech regulation — to build something that actually holds up.</p>
-      <p>More recently I've turned that same instinct toward AI. I use tools like Claude Code to move fast, but I treat them as leverage, not a replacement for understanding. I still work through the mechanics myself — training runs, architecture decisions, what actually happens inside the model — because that's the only way I trust what I've built.</p>
-      <p>I'm drawn to problems where the easy version isn't good enough. Where "mostly working" doesn't count, and the interesting part is making the whole thing actually hold together.</p>
-    </div>
-  </section>
 
   <section id="experience">
     <p class="eyebrow">where I've done this</p>
     <h2>Experience</h2>
 
+    <div class="stack">
+      <div class="stack-row">
+        <span class="stack-label">languages</span>
+        <div class="tags">
+          <span class="tag">Ruby</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">SQL</span>
+        </div>
+      </div>
+      <div class="stack-row">
+        <span class="stack-label">backend</span>
+        <div class="tags">
+          <span class="tag">Ruby on Rails</span>
+          <span class="tag">REST APIs</span>
+          <span class="tag">background jobs</span>
+        </div>
+      </div>
+      <div class="stack-row">
+        <span class="stack-label">frontend</span>
+        <div class="tags">
+          <span class="tag">React</span>
+          <span class="tag">Next.js</span>
+          <span class="tag">Angular</span>
+          <span class="tag">HTML/CSS</span>
+        </div>
+      </div>
+      <div class="stack-row">
+        <span class="stack-label">data</span>
+        <div class="tags">
+          <span class="tag">Postgres</span>
+          <span class="tag">Redis</span>
+        </div>
+      </div>
+      <div class="stack-row">
+        <span class="stack-label">infra</span>
+        <div class="tags">
+          <span class="tag">AWS</span>
+          <span class="tag">Kubernetes</span>
+          <span class="tag">Terraform</span>
+          <span class="tag">CI/CD</span>
+          <span class="tag">Datadog</span>
+          <span class="tag">New Relic</span>
+        </div>
+      </div>
+    </div>
+
     <div class="role-entry">
-      <div class="role-dates">2023 — present</div>
+      <div class="role-dates">2023 – present</div>
       <div>
         <p class="role-title">Senior Engineer II, PowerSchool</p>
-        <p class="role-desc">Production reliability for a large multi-tenant SaaS platform. Incident recovery, root cause analysis, and building guardrails so failures don't repeat.</p>
+        <p class="role-desc">Production reliability for a large multi-tenant SaaS platform. I lead recovery and root cause analysis for major incidents, including database outages and data integrity failures, and design guardrails around concurrency, retries, and admin workflows to shrink the blast radius of changes in a tightly coupled, brownfield codebase. Go-to engineer for complex production behavior, and mentoring alongside it.</p>
+        <p class="role-stack">Ruby on Rails · Angular · React · TypeScript · Postgres · Redis · AWS</p>
       </div>
     </div>
 
     <div class="role-entry">
-      <div class="role-dates">2021 — 2023</div>
+      <div class="role-dates">2021 – 2023</div>
       <div>
         <p class="role-title">Product Engineer, Shuru Technologies</p>
-        <p class="role-desc">One of the first engineers at a startup that pivoted from youth training into hiring. Built across the whole stack as the product changed underneath us.</p>
+        <p class="role-desc">Joined as one of the first engineers at a startup that pivoted from youth training into hiring, rebuilding core parts of the app across frontend, backend, and infrastructure as it shifted. Built the internal systems the operations team ran the business on, through both legs of the product.</p>
+        <p class="role-stack">Ruby on Rails · React · Next.js · Postgres · Redis · AWS</p>
       </div>
     </div>
 
     <div class="role-entry">
-      <div class="role-dates">2019 — 2021</div>
+      <div class="role-dates">2019 – 2021</div>
       <div>
         <p class="role-title">Software Engineer, Betacraft Technologies</p>
-        <p class="role-desc">Client engagements across healthcare and fintech. Led a compliance and continuing-education platform for clinicians, built on a complex rules engine.</p>
+        <p class="role-desc">Client engagements across healthcare and fintech, each with its own domain and constraints. Led a compliance and continuing-education platform for clinicians, built on a complex rules engine. Shaped technical design with client stakeholders and mentored interns.</p>
+        <p class="role-stack">Ruby on Rails · Postgres · Redis</p>
       </div>
     </div>
 
-    <div class="role-entry">
-      <div class="role-dates">2018 — 2019</div>
+    <div class="role-entry minor">
+      <div class="role-dates">2018 – 2019</div>
       <div>
         <p class="role-title">Systems Engineer, Infosys</p>
         <p class="role-desc">SAP Basis operations. Early exposure to enterprise systems and production discipline.</p>
@@ -311,16 +479,78 @@
     </div>
   </section>
 
-  <section id="projects">
-    <p class="eyebrow">what I've built on the side</p>
-    <h2>Projects</h2>
+  <section id="systems">
+    <p class="eyebrow">what I've built at work</p>
+    <h2>Systems</h2>
+    <p class="section-note">The systems below are the ones I'd want to talk through in an interview.</p>
+
+    <div class="project">
+      <div class="project-head">
+        <p class="project-title">Internal ATS for a hiring platform</p>
+        <span class="status past">Shuru · 2021–2023</span>
+      </div>
+      <p class="project-desc">The system the operations team ran hiring on: job posting and lifecycle, interview pipelines, candidate filtering and flagging, and the outreach data recruiters worked from. Ten people used it every day.</p>
+      <!-- room to go deeper: what was hard, what you'd do differently -->
+      <p class="project-detail">Before it, hiring ran on an off-the-shelf recruiting CRM alongside spreadsheets for tracking candidates. It was built as a v2 while the existing system kept running, so the ops team could move across when it was ready. Once they did, recurring operational work came off engineering.</p>
+      <div class="tags">
+        <span class="tag">Ruby on Rails</span>
+        <span class="tag">React</span>
+        <span class="tag">Postgres</span>
+        <span class="tag">Redis</span>
+        <span class="tag">data migration</span>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <p class="project-title">Content ingestion for the training product</p>
+        <span class="status past">Shuru · 2021–2023</span>
+      </div>
+      <p class="project-desc">Instructors authored the course material: videos, quizzes, questions, and answer keys. This pipeline took what they produced and loaded it into the backend with no engineer in the loop.</p>
+      <!-- room to go deeper: edge cases, failure modes, what the convention looked like -->
+      <p class="project-detail">Content nested as modules, sub-modules, lessons, and quizzes, with each quiz holding a handful of questions. A question could be video, image, text, or a combination of them, which meant the client had to render every shape and the API had to stay generic enough to describe them all instead of special-casing each one. Instructors named their files against a convention agreed up front, and the ingestion script used that convention to resolve each asset onto the right place in the structure.</p>
+      <div class="tags">
+        <span class="tag">Ruby on Rails</span>
+        <span class="tag">ingestion</span>
+        <span class="tag">media handling</span>
+        <span class="tag">automation</span>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <p class="project-title">Compliance platform for clinicians</p>
+        <span class="status past">Betacraft · 2019–2021</span>
+      </div>
+      <p class="project-desc">A platform helping clinicians track and meet continuing-education and compliance requirements, built on a rules engine that encoded a demanding, ever-changing set of regulations.</p>
+      <!-- room to go deeper: how the rules engine was modelled, why it had to be data-driven -->
+      <p class="project-detail">Requirements varied by state and by license type, and they kept changing, so the platform had to absorb updates rather than be rewritten around them. Most of them fitted one underlying model. The remaining fifth were ambiguous enough in interpretation that the rules engine had to grow new capability before it could express them at all, and that minority is where most of the work went. It also integrated with partner systems to pull and reconcile compliance data across sources.</p>
+      <div class="tags">
+        <span class="tag">Ruby on Rails</span>
+        <span class="tag">rules engine</span>
+        <span class="tag">Postgres</span>
+        <span class="tag">healthcare</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="side-projects">
+    <p class="eyebrow">what I've built on my own time</p>
+    <h2>Side projects</h2>
+    <p class="section-note">Self-directed builds, 2026. Most with Claude Code as a pair-engineer.</p>
 
     <div class="project">
       <div class="project-head">
         <p class="project-title">Vision-language model, from the ground up</p>
-        <span class="status progress">write-up in progress</span>
+        <span class="status progress">building · write-up soon</span>
       </div>
-      <p class="project-desc">A model that can look at an image and describe it in natural language. Built and trained end to end — not to invent something new, but to understand exactly how the pieces fit together, using Claude Code as a pair-engineer along the way.</p>
+      <p class="project-desc">A model that can look at an image and describe it in natural language, built and trained end to end from a frozen vision encoder, a trained projector, and an open-source LLM. Not an attempt to invent something new, but to understand exactly how the pieces fit together, from the vision encoder through the projection layer to the language model.</p>
+      <!-- TODO: once public, uncomment and fill in
+      <div class="project-links">
+        <a href="">code →</a>
+        <a href="">write-up →</a>
+      </div>
+      -->
       <div class="tags">
         <span class="tag">vision-language</span>
         <span class="tag">SigLIP2</span>
@@ -332,9 +562,15 @@
     <div class="project">
       <div class="project-head">
         <p class="project-title">Image and caption, generated together</p>
-        <span class="status progress">write-up in progress</span>
+        <span class="status progress">building · write-up soon</span>
       </div>
       <p class="project-desc">A system that generates a stylized image and a matching caption from a single input, rather than generating one and describing it after the fact. Combines an image-generation model with a captioning model trained to stay coherent with it.</p>
+      <!-- TODO: once public, uncomment and fill in
+      <div class="project-links">
+        <a href="">code →</a>
+        <a href="">write-up →</a>
+      </div>
+      -->
       <div class="tags">
         <span class="tag">diffusion</span>
         <span class="tag">LoRA</span>
@@ -342,27 +578,26 @@
         <span class="tag">multimodal</span>
       </div>
     </div>
+  </section>
 
-    <div class="project">
-      <div class="project-head">
-        <p class="project-title">Compliance platform for clinicians</p>
-        <span class="status live">Betacraft, 2019–2021</span>
-      </div>
-      <p class="project-desc">A platform helping clinicians track and meet continuing-education and compliance requirements, built on a rules engine that encoded a demanding, ever-changing set of regulations. Integrated with partner systems to keep compliance data accurate across sources.</p>
-      <div class="tags">
-        <span class="tag">Ruby on Rails</span>
-        <span class="tag">rules engine</span>
-        <span class="tag">healthcare</span>
-      </div>
+  <section id="philosophy">
+    <p class="eyebrow">why I build this way</p>
+    <h2>Philosophy</h2>
+    <div class="prose">
+      <p>I don't like stopping at the abstraction. If I'm using something, whether a framework, a system, or a model, I want to understand it well enough that I could have built it myself. That's not a purity test, it's practical: you can't debug, extend, or trust something you don't actually understand.</p>
+      <p>That instinct is the thread through everything above. It's what tells you where a change is safe in a system nobody fully remembers, what lets you own a problem that has no playbook yet, and what it takes to go deep enough into someone else's domain, healthcare compliance or fintech regulation, to build something that holds up. Lately I've turned it toward AI: I use tools like Claude Code as leverage, but I still work through the mechanics myself, because that's the only way I trust what I've built.</p>
+      <p>I'm drawn to problems where the easy version isn't good enough. Where "mostly working" doesn't count, and the interesting part is making the whole thing actually hold together.</p>
     </div>
   </section>
 
   <footer id="contact">
-    <p class="footer-lede">If you're working on a hard, ambiguous problem — I'd like to hear about it.</p>
+    <p class="footer-lede">If you're working on a hard, ambiguous problem, I'd like to hear about it.</p>
     <div class="contact-links">
-      <a href="mailto:anubhav@hey.com">anubhav@hey.com</a>
-      <a href="https://github.com/anew-bhav">github.com/anew-bhav</a>
-      <a href="https://anewbhav.dev">anewbhav.dev</a>
+      <a href="mailto:anubhav@hey.com">email</a>
+      <a href="https://www.linkedin.com/in/anewbhav/">linkedin</a>
+      <a href="https://github.com/anew-bhav">github</a>
+      <!-- TODO: drop resume.pdf at repo root, then this resolves -->
+      <a href="/resume.pdf" download>resume (pdf)</a>
     </div>
   </footer>
 
