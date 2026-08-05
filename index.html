@@ -367,6 +367,28 @@
     margin: 0;
   }
 
+  .role-bullets {
+    list-style: none;
+    color: var(--text-secondary);
+    font-size: 15.5px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .role-bullets li {
+    position: relative;
+    padding-left: 16px;
+    margin-bottom: 8px;
+  }
+  .role-bullets li:last-child { margin-bottom: 0; }
+
+  .role-bullets li::before {
+    content: '–';
+    position: absolute;
+    left: 0;
+    color: var(--text-muted);
+  }
+
   .role-stack {
     display: flex;
     flex-wrap: wrap;
@@ -612,7 +634,12 @@
       <div class="role-dates current">2023 – present</div>
       <div>
         <p class="role-title">Senior Engineer II, PowerSchool</p>
-        <p class="role-desc">Production reliability for a large multi-tenant SaaS platform. I lead recovery and root cause analysis for major incidents, including database outages and data integrity failures, and design guardrails around concurrency, retries, and admin workflows to shrink the blast radius of changes in a tightly coupled, brownfield codebase. Go-to engineer for complex production behavior, and mentoring alongside it.</p>
+        <ul class="role-bullets">
+          <li>Redesigned attendance-report generation from eager to on-demand delivery, cutting a job that had run up to twelve hours and reducing daily queue-latency alerts.</li>
+          <li>Led a zero-downtime migration of transactional email, upwards of 300,000 sends a day, to a new provider without degrading deliverability.</li>
+          <li>Design guardrails around concurrency, retries, and admin workflows to reduce the blast radius of changes in a tightly coupled, brownfield architecture.</li>
+          <li>Serve as a go-to engineer for complex production behavior, mentoring others while driving system-level improvements.</li>
+        </ul>
         <div class="role-stack">
           <span class="tag">Ruby on Rails</span>
           <span class="tag">TypeScript</span>
@@ -630,7 +657,11 @@
       <div class="role-dates">2021 – 2023</div>
       <div>
         <p class="role-title">Product Engineer, Shuru Technologies</p>
-        <p class="role-desc">Joined as one of the first engineers at a startup that pivoted from youth training into hiring, rebuilding core parts of the app across frontend, backend, and infrastructure as it shifted. Built the internal systems the operations team ran the business on, through both legs of the product.</p>
+        <ul class="role-bullets">
+          <li>Joined as one of the first engineers at a startup that pivoted from a training platform into hiring, rebuilding core parts of the app across frontend, backend, and infrastructure as it shifted.</li>
+          <li>Built the internal ATS a 10-person ops team ran hiring on, replacing an off-the-shelf recruiting CRM and spreadsheet-based tracking.</li>
+          <li>Automated content ingestion for the training product, loading instructor-authored material into the backend with no engineer in the loop.</li>
+        </ul>
         <div class="role-stack">
           <span class="tag">Ruby on Rails</span>
           <span class="tag">React</span>
@@ -649,7 +680,12 @@
       <div class="role-dates">2019 – 2021</div>
       <div>
         <p class="role-title">Software Engineer, Betacraft Technologies</p>
-        <p class="role-desc">Client engagements across healthcare and fintech, each with its own domain and constraints. Led a compliance and continuing-education platform for clinicians, built on a complex rules engine. Shaped technical design with client stakeholders and mentored interns.</p>
+        <ul class="role-bullets">
+          <li>Worked across multiple client engagements in healthcare and fintech, each with its own domain and constraints.</li>
+          <li>Led development of a compliance and continuing-education platform for clinicians, built on a rules engine for requirements that varied by state and changed continuously.</li>
+          <li>Integrated with partner systems to pull and reconcile compliance data across sources.</li>
+          <li>Contributed to technical design with client stakeholders and mentored interns.</li>
+        </ul>
         <div class="role-stack">
           <span class="tag">Ruby on Rails</span>
           <span class="tag">Postgres</span>
