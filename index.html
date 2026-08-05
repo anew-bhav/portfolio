@@ -346,8 +346,13 @@
   .role-dates {
     font-family: 'JetBrains Mono', monospace;
     font-size: 12.5px;
-    color: var(--text-muted);
+    color: var(--text-secondary);
     padding-top: 3px;
+  }
+
+  .role-dates.current {
+    color: var(--accent);
+    font-weight: 500;
   }
 
   .role-title {
@@ -604,7 +609,7 @@
     <h2>Experience</h2>
 
     <div class="role-entry">
-      <div class="role-dates">2023 – present</div>
+      <div class="role-dates current">2023 – present</div>
       <div>
         <p class="role-title">Senior Engineer II, PowerSchool</p>
         <p class="role-desc">Production reliability for a large multi-tenant SaaS platform. I lead recovery and root cause analysis for major incidents, including database outages and data integrity failures, and design guardrails around concurrency, retries, and admin workflows to shrink the blast radius of changes in a tightly coupled, brownfield codebase. Go-to engineer for complex production behavior, and mentoring alongside it.</p>
