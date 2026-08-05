@@ -635,9 +635,9 @@
       <div>
         <p class="role-title">Senior Engineer II, PowerSchool</p>
         <ul class="role-bullets">
-          <li>Redesigned attendance-report generation from eager to on-demand delivery, cutting a job that had run up to twelve hours and reducing daily queue-latency alerts.</li>
+          <li>Redesigned attendance-report generation from eager, per-recipient generation to on-demand delivery via unique links, cutting a job that had run up to twelve hours.</li>
           <li>Led a zero-downtime migration of transactional email, upwards of 300,000 sends a day, to a new provider without degrading deliverability.</li>
-          <li>Design guardrails around concurrency, retries, and admin workflows to reduce the blast radius of changes in a tightly coupled, brownfield architecture.</li>
+          <li>Recovered wrongly decommissioned customers after a bad-ID incident, then rebuilt decommissioning into a single script that resolves every data relationship itself, closing the gap that caused it.</li>
           <li>Serve as a go-to engineer for complex production behavior, mentoring others while driving system-level improvements.</li>
         </ul>
         <div class="role-stack">
@@ -741,6 +741,24 @@
         <span class="tag">email infrastructure</span>
         <span class="tag">deliverability</span>
         <span class="tag">vendor migration</span>
+      </div>
+    </div>
+
+    <div class="project work">
+      <div class="project-head">
+        <p class="project-title">Rebuilt the customer decommission workflow</p>
+        <span class="status shipped">PowerSchool · shipped</span>
+      </div>
+      <p class="project-desc">Customer decommissioning purges PII from the database, backing the data up first in case it's needed later. The parent-child relationships that decide what gets purged were validated by hand, and a few less obvious ones sat outside that coverage — until an engineer decommissioned the wrong customers off a bad ID, and that gap became the actual failure mode.</p>
+      <details class="project-more">
+        <summary>How it worked</summary>
+        <p class="project-detail">I led getting the wrongly purged customers back live: writing scripts that pulled the deleted rows out of the pre-purge backup and reinserted them, restoring the accounts with no lasting data loss. The fix that followed replaced manual validation entirely: decommissioning is now a single script that resolves every parent-child relationship itself, including the ones the original process missed, so nothing outside it needs a human to check first.</p>
+      </details>
+      <div class="tags">
+        <span class="tag">Ruby on Rails</span>
+        <span class="tag">Postgres</span>
+        <span class="tag">data recovery</span>
+        <span class="tag">compliance</span>
       </div>
     </div>
 
