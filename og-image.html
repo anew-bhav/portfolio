@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 1200px;
+    height: 630px;
+    background: #0B0D10;
+    font-family: 'Inter', -apple-system, sans-serif;
+    overflow: hidden;
+  }
+
+  .card {
+    width: 1200px;
+    height: 630px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 0 80px;
+    background:
+      radial-gradient(circle at 85% 15%, rgba(110, 231, 183, 0.10), transparent 45%),
+      #0B0D10;
+  }
+
+  .photo {
+    width: 200px;
+    height: 200px;
+    border-radius: 32px;
+    object-fit: cover;
+    border: 1px solid rgba(255,255,255,0.18);
+    flex-shrink: 0;
+    margin-right: 56px;
+  }
+
+  .name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 64px;
+    line-height: 1.05;
+    color: #F2F3F1;
+    letter-spacing: -0.01em;
+    margin-bottom: 10px;
+  }
+
+  .tagline {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    font-size: 26px;
+    color: #A7ADB3;
+    margin-bottom: 22px;
+  }
+
+  .role {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px;
+    color: #6EE7B7;
+    margin-bottom: 28px;
+  }
+
+  .tags {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px;
+    color: #A7ADB3;
+    background: #1B2025;
+    border: 1px solid rgba(255,255,255,0.09);
+    padding: 6px 14px;
+    border-radius: 6px;
+  }
+
+  .mark {
+    position: absolute;
+    top: 48px;
+    right: 56px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px;
+    color: #6EE7B7;
+    letter-spacing: 0.02em;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <span class="mark">anewbhav.dev</span>
+    <img class="photo" src="headshot.png" alt="">
+    <div>
+      <div class="name">Anubhav Jain</div>
+      <div class="tagline">I like owning problems end to end.</div>
+      <div class="role">Full stack software engineer &middot; 8 years</div>
+      <div class="tags">
+        <span class="tag">Ruby on Rails</span>
+        <span class="tag">React</span>
+        <span class="tag">TypeScript</span>
+        <span class="tag">Postgres</span>
+        <span class="tag">AWS</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
