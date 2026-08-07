@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  (function () {
+    try {
+      var stored = localStorage.getItem('theme');
+      var theme = stored || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (e) {}
+  })();
+</script>
+
+<title>Vision-language model, from the ground up · Anubhav Jain</title>
+<meta name="description" content="A frozen SigLIP2 vision encoder and a frozen Qwen2.5-0.5B language model, bridged by a ~1.5M-parameter trainable projector — how it works, and how I proved it actually learned something.">
+<link rel="canonical" href="https://anewbhav.dev/writeups/vision-language-model.html">
+
+<meta name="theme-color" content="#0B0D10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0D10'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='30' font-weight='700' fill='%236EE7B7' text-anchor='middle'%3EAJ%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#content">Skip to content</a>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="topbar-mark" href="../index.html" aria-label="Anubhav Jain, portfolio home">AJ</a>
+    <nav class="jump" aria-label="Page">
+      <a href="../index.html#side-projects">portfolio</a>
+      <a href="../resume.pdf" target="_blank" rel="noopener" class="btn-resume">resume ↗</a>
+      <button class="theme-toggle js-theme-toggle" type="button" aria-label="Toggle color theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+    </nav>
+  </div>
+</div>
+
+<div class="theme-toggle-wrap">
+  <button class="theme-toggle js-theme-toggle" type="button" aria-label="Toggle color theme">
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+  </button>
+</div>
+
+<div class="wrap">
+
+  <header class="writeup-header" id="content">
+    <a class="back-link" href="../index.html#side-projects">← back to portfolio</a>
+    <span class="status shipped">trained · validated</span>
+    <h1>Vision-language model, from the ground up</h1>
+    <p class="writeup-dek">A frozen SigLIP2 vision encoder and a frozen Qwen2.5-0.5B language model, bridged by a projector with roughly 1.5 million trainable parameters — the only part of the model that ever learns anything. Built to understand the mechanism from first principles, not to beat a benchmark.</p>
+    <div class="tags">
+      <span class="tag">vision-language</span>
+      <span class="tag">SigLIP2</span>
+      <span class="tag">Qwen2.5-0.5B</span>
+      <span class="tag">LLaVA-style</span>
+      <span class="tag">Claude Code</span>
+    </div>
+  </header>
+
+  <article class="writeup">
+
+    <h2>The goal</h2>
+    <p>Build a small model that looks at an image and generates a caption for it — and actually understand, at the tensor level, why every piece of the pipeline is there. Not an attempt to beat a benchmark or invent a new architecture. The architecture itself (LLaVA-style adapters) is well established; the point was to build it by hand and be able to explain every shape, every masked position, and every gradient path without hand-waving.</p>
+
+    <h2>Architecture</h2>
+    <p>Two large pretrained models stay completely frozen. A small projector in between is the only thing that ever trains:</p>
+    <pre><code>image
+  │
+  ▼
+SigLIP2 (frozen)              — 768-dim patch embeddings, 196 patches per image
+  │
+  ▼
+Projector (trainable, ~1.5M params)
+  Linear(768 → 896) → GELU → Linear(896 → 896)
+  │
+  ▼
+Qwen2.5-0.5B-Instruct (frozen) — 896-dim embedding space
+  │
+  ▼
+caption (next-token prediction)</code></pre>
+    <p>SigLIP2 turns an image into 196 patch embeddings. The projector's only job is translating those embeddings into Qwen's 896-dimensional token-embedding space — nothing more. Both foundation models stay exactly as pretrained; only those ~1.5M projector parameters ever receive a gradient update.</p>
+
+    <h2>How a forward pass actually works</h2>
+    <p>The projected patch embeddings get concatenated with the tokenized caption's embeddings into one sequence, which goes through the frozen LLM in a single forward pass. The loss is standard next-token cross-entropy, but with the image-patch positions and any padding masked out (label <code>-100</code>, which PyTorch's cross-entropy loss ignores by convention). That masking matters: without it, the model would be penalized for "mispredicting" tokens at positions that were never meant to be predicted, and gradients would leak into places they shouldn't. Because the vision encoder and the LLM are both frozen, every gradient that does flow has exactly one place to go — back into the projector.</p>
+
+    <h2>Data pipeline</h2>
+    <p>Trained on COCO Captions, Karpathy split (~20K images × 5 captions each, ~100K training examples). Fetching that at scale over a home connection meant writing a small threaded downloader — 16 workers, a JSONL index for O(1) resumable appends, and graceful interrupt handling so a killed process didn't corrupt the index. The resulting dataset was zipped, pushed to Google Drive, then pulled down and unzipped to local disk on whatever GPU box was training that day — Drive-mount latency during training was a non-starter.</p>
+
+    <h2>The infra journey</h2>
+    <p>Getting a stable training loop running was its own project. Colab's free TPU credits ran out mid-experiment and the runtime kept disconnecting. Kaggle's P100 turned out to be incompatible with the PyTorch version needed, so that meant switching to a T4 — which then hit an out-of-memory error at batch size 16, fixed by dropping to 8. The setup that actually stuck was a RunPod L4 instance, training inside <code>tmux</code> so a dropped SSH session didn't kill the run, checkpointing every 200 steps, with emergency crash-safe saves so an OOM or a spot-instance preemption never meant starting over.</p>
+
+    <h2>Proving it learned something, not just that Qwen is good</h2>
+    <p>A 0.5B-parameter instruction-tuned LLM already has a strong prior for producing fluent, plausible-sounding English — which makes it easy to accidentally build something that outputs coherent nonsense with no real connection to the image. So the real test wasn't "does the caption read well," it was "does the caption actually depend on the pixels."</p>
+    <p>Two checks:</p>
+    <p><strong>Trained vs. randomly-initialized projector, same images.</strong> With a randomly-initialized projector, the "captions" were incoherent garbage — stray code fragments and CJK characters, nothing resembling a description. With the trained projector, captions were specific and mostly correct: <em>"a double decker bus with people on board."</em> Not perfect — one ski-slope photo got a caption that caught the gist of the scene but missed the dog in it entirely, a "right gist, misses secondary detail" failure mode that's informative in its own right.</p>
+    <p><strong>Held-out COCO val2017 images, never seen in training.</strong> Captions stayed coherent and varied across genuinely new images — <em>"red double-decker bus,"</em> <em>"purple bus,"</em> <em>"bear in grass"</em> — which is the actual evidence against memorization. A model that had just memorized training captions would fall apart the moment the input distribution shifted even slightly; this one didn't.</p>
+
+    <h2>Tracing one example through every stage</h2>
+    <p>The deeper goal was understanding, not just working code, so I wrote a probe script that runs a single real image through the entire pipeline and prints the actual tensor values at every stage: pixel normalization, patch embeddings, the projector's weight matrices, tokenization, the <code>-100</code> label masking, the logits, the loss, and the gradients on the way back. That traced through to the actual "why" behind the design:</p>
+    <ul>
+      <li>Why the same projector weights are reused across all 196 patches (weight sharing) instead of learning a separate transform per patch position.</li>
+      <li>Why a two-layer projector with a GELU in between has more representational capacity than a single linear map, and what that buys in practice.</li>
+      <li>Why masking with <code>-100</code> is the correct way to exclude positions from a loss, rather than zeroing them out or filtering them post-hoc.</li>
+      <li>What backpropagation is actually doing, mechanically, when only a small subgraph of a much larger frozen network is trainable.</li>
+    </ul>
+
+    <h2>Where it stands</h2>
+    <p>Trained, checkpointed, and validated against both a random-projector baseline and a held-out test set. The architecture, the failure modes, and the reasons behind both are all understood end to end — which was the actual goal from the start.</p>
+
+  </article>
+
+  <footer class="writeup-footer">
+    <div class="contact-links">
+      <a href="../index.html#side-projects">← back to portfolio</a>
+      <a href="mailto:anubhav@hey.com">email</a>
+      <a href="https://www.linkedin.com/in/anewbhav/" target="_blank" rel="noopener">linkedin</a>
+      <a href="https://github.com/anew-bhav" target="_blank" rel="noopener">github</a>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  const topbar = document.querySelector('.topbar');
+  const io = new IntersectionObserver(
+    ([entry]) => topbar.classList.toggle('visible', entry.boundingClientRect.top < -60),
+    { threshold: 0 }
+  );
+  io.observe(document.querySelector('.writeup-header'));
+
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+  const themeBg = { dark: '#0B0D10', light: '#FAFAF7' };
+
+  function setTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    themeColorMeta.setAttribute('content', themeBg[theme]);
+  }
+
+  setTheme(document.documentElement.getAttribute('data-theme'));
+
+  document.querySelectorAll('.js-theme-toggle').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('theme', next);
+      setTheme(next);
+    });
+  });
+
+  window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
+    if (!localStorage.getItem('theme')) setTheme(e.matches ? 'light' : 'dark');
+  });
+</script>
+
+</body>
+</html>
