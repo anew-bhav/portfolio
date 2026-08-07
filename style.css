@@ -192,8 +192,116 @@ nav.jump a:hover, nav.jump a:focus-visible { color: var(--text); }
 html[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
 html[data-theme="light"] .theme-toggle .icon-moon { display: block; }
 
+.nav-section-links { display: contents; }
+
 @media (max-width: 640px) {
   nav.jump .nav-section-links { display: none; }
+}
+
+/* Mobile menu */
+.mobile-menu-btn-wrap {
+  display: none;
+}
+
+.mobile-menu {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .topbar { display: none; }
+  .theme-toggle-wrap { display: none; }
+
+  .mobile-menu-btn-wrap {
+    position: fixed;
+    top: 14px;
+    left: 0;
+    right: 0;
+    z-index: 21;
+    display: flex;
+    justify-content: flex-end;
+    padding: 0 24px;
+    pointer-events: none;
+  }
+
+  .mobile-menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .mobile-menu-btn:hover, .mobile-menu-btn:focus-visible {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .mobile-menu-btn svg { width: 18px; height: 18px; display: none; }
+  .mobile-menu-btn .icon-hamburger { display: block; }
+  .mobile-menu-btn.open .icon-hamburger { display: none; }
+  .mobile-menu-btn.open .icon-close { display: block; }
+
+  .mobile-menu {
+    position: fixed;
+    top: 62px;
+    right: 24px;
+    left: 24px;
+    z-index: 20;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px;
+    flex-direction: column;
+    gap: 2px;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+  }
+
+  .mobile-menu.open { display: flex; }
+
+  .mobile-menu a,
+  .mobile-menu .mobile-menu-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 14px;
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+  }
+
+  .mobile-menu a:hover, .mobile-menu a:focus-visible,
+  .mobile-menu .mobile-menu-item:hover, .mobile-menu .mobile-menu-item:focus-visible {
+    background: var(--surface-2);
+    color: var(--text);
+  }
+
+  .mobile-menu .mobile-menu-resume { color: var(--accent); font-weight: 500; }
+
+  .mobile-menu-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 6px 4px;
+  }
+
+  .mobile-theme-icons { display: flex; }
+  .mobile-theme-icons svg { width: 15px; height: 15px; display: none; }
+
+  html[data-theme="dark"] .mobile-theme-icons .icon-sun { display: block; }
+  html[data-theme="light"] .mobile-theme-icons .icon-moon { display: block; }
 }
 
 /* Hero */
