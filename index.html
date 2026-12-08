@@ -99,7 +99,7 @@
     <div class="hero-content">
       <h1>Anubhav Jain</h1>
       <p class="tagline">I like owning problems end to end.</p>
-      <p class="hero-lede">Frontend, backend, infrastructure: <strong>whatever the problem actually needs.</strong> I've done that at enterprise scale, at startup speed, and across client work in healthcare and fintech. Lately I've been applying the same approach to AI.</p>
+      <p class="hero-lede">Frontend, backend, infrastructure: <strong>whatever the problem actually needs.</strong> At PowerSchool I own the support queue for a large multi-tenant SaaS platform, from incoming ticket to the fix in production. Before that: startup speed, and client work in healthcare and fintech. Lately I'm going deep on LLM infrastructure.</p>
       <div class="contact-row">
         <a class="primary" href="mailto:anubhav@hey.com">email</a>
         <a href="https://www.linkedin.com/in/anewbhav/" target="_blank" rel="noopener">linkedin</a>
@@ -117,10 +117,12 @@
       <div>
         <p class="role-title">Senior Engineer II, PowerSchool</p>
         <ul class="role-bullets">
-          <li>Redesigned attendance-report generation from eager, per-recipient generation to on-demand delivery via unique links, cutting a job that had run up to twelve hours.</li>
-          <li>Led a zero-downtime migration of transactional email, upwards of 300,000 sends a day, to a new provider without degrading deliverability.</li>
+          <li>Own the support queue for a large multi-tenant SaaS platform, from incoming ticket to resolution, and ship the code fixes myself; led the work that cut average resolution time from ~5 days to ~2 days.</li>
+          <li>Brought LLM-assisted triage into the flow, suggesting probable root causes from our historical tickets; with the team, built proactive detection from tenant-level signals.</li>
+          <li>Redesigned attendance-report generation from eager, per-recipient generation to on-demand delivery via unique links, cutting a job that had run up to 12 hours.</li>
+          <li>Led a zero-downtime migration of transactional email, 300K+ sends a day, to a new provider without degrading deliverability.</li>
           <li>Recovered wrongly decommissioned customers after a bad-ID incident, then rebuilt decommissioning into a single script that resolves every data relationship itself, closing the gap that caused it.</li>
-          <li>Serve as a go-to engineer for complex production behavior, mentoring others while driving system-level improvements.</li>
+          <li>Mentor engineers on debugging production issues.</li>
         </ul>
         <div class="role-stack">
           <span class="tag">Ruby on Rails</span>
@@ -189,6 +191,24 @@
     <p class="eyebrow">what I've built at work</p>
     <h2>Systems</h2>
     <p class="section-note">A few systems I've shaped end to end.</p>
+
+    <div class="project work">
+      <div class="project-head">
+        <p class="project-title">Support queue, from incoming ticket to resolution</p>
+        <span class="status shipped">PowerSchool · ongoing</span>
+      </div>
+      <p class="project-desc">When our team took over a large multi-tenant SaaS platform, an average ticket took about 5 days to resolve, most of it spent finding where in an unfamiliar codebase the problem lived. I took the queue end to end: triaging every incoming ticket, working it to root cause, and shipping the fix.</p>
+      <details class="project-more">
+        <summary>How it worked</summary>
+        <p class="project-detail">Two things cut the time. First, LLM-assisted triage built on our historical tickets: incoming tickets were classified and matched to probable root causes from resolved ones, pointing straight at the code that needed fixing, and every resolved incident went back into the corpus. Second, tooling we built as a team: tenant-level metrics and data-progression signals that caught problems before customers reported them, and separated slow customer APIs from bottlenecks in our own infrastructure. Average resolution time went from about 5 days to about 2.</p>
+      </details>
+      <div class="tags">
+        <span class="tag">incident response</span>
+        <span class="tag">LLM triage</span>
+        <span class="tag">observability</span>
+        <span class="tag">Ruby on Rails</span>
+      </div>
+    </div>
 
     <div class="project work">
       <div class="project-head">
@@ -324,6 +344,28 @@
         <span class="tag">Gemini</span>
         <span class="tag">error mapping</span>
         <span class="tag">Python</span>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <p class="project-title">PairCanvas: drawing together, in real time</p>
+        <span class="status shipped">built · public</span>
+      </div>
+      <p class="project-desc">An Android app where two phones share one canvas, peer to peer over WebRTC. The canvas can float over other apps as a bubble, so you can keep drawing while doing something else.</p>
+      <details class="project-more">
+        <summary>How it worked</summary>
+        <p class="project-detail">Most of the work went into pairing that survives real mobile networks, where the connection to the signalling server drops constantly. The first version treated a dropped socket as a member leaving, so a reconnecting phone could be told its own room was full. The rebuild keys membership by device rather than socket, proves ownership of a slot with a resume token, holds the slot through a grace period instead of evicting on the first missed ping, and fences stale WebRTC negotiation with epochs. Once the peer-to-peer link is up, a signalling outage no longer tears it down.</p>
+      </details>
+      <div class="project-links">
+        <a href="https://github.com/anew-bhav/paircanvas" target="_blank" rel="noopener">app &#8599;&#xFE0E;</a>
+        <a href="https://github.com/anew-bhav/paircanvas-signalling-server" target="_blank" rel="noopener">signalling server &#8599;&#xFE0E;</a>
+      </div>
+      <div class="tags">
+        <span class="tag">Kotlin</span>
+        <span class="tag">Jetpack Compose</span>
+        <span class="tag">WebRTC</span>
+        <span class="tag">Ktor</span>
       </div>
     </div>
 
