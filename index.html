@@ -307,6 +307,28 @@
 
     <div class="project">
       <div class="project-head">
+        <p class="project-title">A cost guard for LiteLLM</p>
+        <span class="status shipped">in use · public</span>
+      </div>
+      <p class="project-desc">A spend cap, per-call ledger and full call capture for a LiteLLM proxy running long, unattended agent jobs, so a run can't quietly overspend or die without a record.</p>
+      <details class="project-more">
+        <summary>How it worked</summary>
+        <p class="project-detail">A LiteLLM callback checks spend against a hard cap before every call, prices each reply with cached input counted separately, and writes every request, reply and failure to disk for replay. The failure log caught something odd: when Gemini credits ran out, clients saw a 500 connection error instead of a 402, so a retrying client kept retrying something that needed a person. I traced it to a missing 402 case in LiteLLM's Gemini error mapping, reproduced it against a mock endpoint on the version I ran and on the latest, confirmed the upstream fix, and found two smaller streaming issues that are still open.</p>
+      </details>
+      <div class="project-links">
+        <a href="writeups/litellm-guard.html">full write-up →</a>
+        <a href="https://github.com/anew-bhav/litellm-guard" target="_blank" rel="noopener">code &#8599;&#xFE0E;</a>
+      </div>
+      <div class="tags">
+        <span class="tag">LiteLLM</span>
+        <span class="tag">Gemini</span>
+        <span class="tag">error mapping</span>
+        <span class="tag">Python</span>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
         <p class="project-title">Vision-language model, from the ground up</p>
         <span class="status shipped">trained · validated</span>
       </div>

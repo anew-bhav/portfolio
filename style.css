@@ -764,3 +764,6 @@ article.writeup pre code {
   .project-head { flex-direction: column; }
   .writeup-header h1 { font-size: 26px; }
 }
+
+.writeup a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent); }
+.writeup a:hover, .writeup a:focus-visible { border-bottom-width: 2px; }
