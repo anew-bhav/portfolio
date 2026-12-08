@@ -329,48 +329,6 @@
 
     <div class="project">
       <div class="project-head">
-        <p class="project-title">Vision-language model, from the ground up</p>
-        <span class="status shipped">trained · validated</span>
-      </div>
-      <p class="project-desc">A frozen SigLIP2 vision encoder and a frozen Qwen2.5-0.5B language model, bridged by a projector with roughly 1.5 million trainable parameters — the only part of the model that ever learns anything.</p>
-      <details class="project-more">
-        <summary>How it worked</summary>
-        <p class="project-detail">Each image becomes 196 patch embeddings from SigLIP2, gets projected into Qwen's embedding space, and is concatenated with the tokenized caption before a single forward pass through the frozen LLM — next-token prediction loss, with image and padding positions masked out so gradients only ever flow back into the projector. Proving it actually learned something, rather than the LLM's language prior doing all the work, meant comparing the trained projector against a randomly-initialized one on the same images: random produced incoherent garbage, trained produced specific, mostly-correct captions — though not perfect, it missed the dog entirely in one skiing photo, catching the gist while dropping secondary detail. Running it on COCO's held-out validation images, never seen in training, kept that same coherence, which is the part that actually confirms generalization instead of memorization.</p>
-      </details>
-      <div class="project-links">
-        <a href="writeups/vision-language-model.html">full write-up →</a>
-      </div>
-      <div class="tags">
-        <span class="tag">vision-language</span>
-        <span class="tag">SigLIP2</span>
-        <span class="tag">Qwen2.5</span>
-        <span class="tag">Claude Code</span>
-      </div>
-    </div>
-
-    <div class="project">
-      <div class="project-head">
-        <p class="project-title">Image and caption, generated together</p>
-        <span class="status progress">trained · demo pending</span>
-      </div>
-      <p class="project-desc">A single random seed produces both a stylized engraving and its caption, with neither derived from the other — both come from one shared latent representation, so nothing gets illustrated or captioned after the fact.</p>
-      <details class="project-more">
-        <summary>How it worked</summary>
-        <p class="project-detail">A shared seed doesn't guarantee the image and caption agree on their own — a small MLP turns it into a latent that feeds a LoRA-tuned Stable Diffusion branch on one side and a GPT-2 branch on the other, reading that same latent as a soft prompt prefix and never seeing the actual pixels. Both branches could learn to look plausible while quietly drifting apart. The fix was a coherence loss: every 10 training steps, generate a real image and caption from the same latent, run both through CLIP, and penalize any semantic mismatch directly instead of hoping shared conditioning was enough. Trained for around 2,500 steps over a few hundred engraving images, with caption loss dropping from ~4.0 to ~0.5 and the coherence loss stabilizing alongside it. The gnarliest bug wasn't in the model at all — a network-mounted filesystem was silently corrupting checkpoint writes to 0 bytes, caught only after it started eating training runs. A checkpointed model runs end to end locally now; a public demo is next.</p>
-      </details>
-      <div class="project-links">
-        <a href="writeups/image-caption-generation.html">full write-up →</a>
-      </div>
-      <div class="tags">
-        <span class="tag">Stable Diffusion</span>
-        <span class="tag">GPT-2</span>
-        <span class="tag">LoRA</span>
-        <span class="tag">CLIP</span>
-      </div>
-    </div>
-
-    <div class="project">
-      <div class="project-head">
         <p class="project-title">Agent harness for product development</p>
         <span class="status progress">building · write-up soon</span>
       </div>
